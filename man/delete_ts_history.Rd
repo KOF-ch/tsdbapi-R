@@ -4,12 +4,7 @@
 \alias{delete_ts_history}
 \title{Delete time series history}
 \usage{
-delete_ts_history(
-  ts_keys,
-  valid_from = NULL,
-  valid_to = Sys.Date(),
-  skip_check = F
-)
+delete_ts_history(ts_keys, valid_from = NULL, valid_to = NULL, skip_check = F)
 }
 \arguments{
 \item{ts_keys}{Character vector of time series identifiers (keys)}

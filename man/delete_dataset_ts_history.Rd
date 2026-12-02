@@ -7,7 +7,7 @@
 delete_dataset_ts_history(
   dataset,
   valid_from = NULL,
-  valid_to = Sys.Date(),
+  valid_to = NULL,
   skip_check = F
 )
 }

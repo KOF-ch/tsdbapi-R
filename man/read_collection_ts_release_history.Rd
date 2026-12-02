@@ -7,8 +7,8 @@
 read_collection_ts_release_history(
   collection,
   owner = "self",
-  valid_from = as.Date("1900-01-01"),
-  valid_to = Sys.Date(),
+  valid_from = NULL,
+  valid_to = NULL,
   ignore_missing = F
 )
 }
