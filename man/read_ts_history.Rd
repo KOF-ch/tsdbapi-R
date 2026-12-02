@@ -7,7 +7,7 @@
 read_ts_history(
   ts_keys,
   valid_from = NULL,
-  valid_to = Sys.Date(),
+  valid_to = NULL,
   ignore_missing = F
 )
 }
