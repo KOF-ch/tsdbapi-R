@@ -47,7 +47,7 @@ read_ts <- function(
 read_ts_history <- function(
     ts_keys,
     valid_from = NULL,
-    valid_to = Sys.Date(),
+    valid_to = NULL,
     ignore_missing = F) {
   
   url <- paste0(ts_base_url(), "history")
@@ -79,7 +79,7 @@ read_ts_history <- function(
 delete_ts_history <- function(
     ts_keys,
     valid_from = NULL,
-    valid_to = Sys.Date(),
+    valid_to = NULL,
     skip_check = F) {
   
   if(!skip_check) {

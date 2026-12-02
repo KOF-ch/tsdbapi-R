@@ -125,8 +125,8 @@ read_dataset_ts_metadata <- function(
 #' @export
 read_dataset_ts_history <- function(
     dataset,
-    valid_from = as.Date("1900-01-01"),
-    valid_to = Sys.Date(),
+    valid_from = NULL,
+    valid_to = NULL,
     ignore_missing = F) {
   
   url <- paste0(base_url(), "datasets/", dataset ,"/ts/history")
@@ -156,7 +156,7 @@ read_dataset_ts_history <- function(
 delete_dataset_ts_history <- function(
     dataset,
     valid_from = NULL,
-    valid_to = Sys.Date(),
+    valid_to = NULL,
     skip_check = F) {
   
   if(!skip_check) {
@@ -264,8 +264,8 @@ read_dataset_ts_release <- function(
 #' @export
 read_dataset_ts_release_history <- function(
     dataset,
-    valid_from = as.Date("1900-01-01"),
-    valid_to = Sys.Date(),
+    valid_from = NULL,
+    valid_to = NULL,
     ignore_missing = F) {
   
   url <- paste0(base_url(), "datasets/", dataset, "/ts/release/history")
