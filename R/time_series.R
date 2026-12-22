@@ -487,21 +487,51 @@ delete_ts <- function(
   cat_message(res)
 }
 
-#' Find time series
+#' Find time series by key pattern
 #' 
-#' Find time series keys by regular expression.
+#' Returns all time series keys that match the given regular expression.
 #'
 #' @param regexp Regular expression pattern to search for time series keys.
 #' @family time series functions
-#' @return Vector of time series keys matching the regular expression.
+#' @return Vector of time series keys.
 #' @export
-find_ts <- function(
+find_ts_by_key_pattern <- function(
     regexp) {
   
   url <- paste0(ts_base_url(), "key")
   
   res <- req_base(url) |>
     httr2::req_url_query(regexp=regexp) |>
+    httr2::req_perform()
+  
+  jsonlite::fromJSON(httr2::resp_body_string(res)) |> as.character()
+}
+
+#' Find time series by metadata search query
+#' 
+#' Find time series by how well their metadata matches the search query. The keys of the k best ranked time series are returned.
+#'
+#' @param search_query Search query to find time series by their metadata
+#' @param k Number of top results to return
+#' @param lambda The trade-off parameter for Maximal Marginal Relevance (MMR) reranking. 1 = pure relevance, 0 = pure diversity
+#' @family time series functions
+#' @return Vector of time series keys
+#' @export
+find_ts_by_metadata_query <- function(
+    search_query,
+    k=10,
+    lambda=1) {
+  
+  url <- paste0(ts_base_url(), "key")
+  
+  data <- list(
+    search_query=jsonlite::unbox(search_query),
+    k=jsonlite::unbox(k),
+    lambda=jsonlite::unbox(lambda))
+  
+  res <- req_base(url) |>
+    httr2::req_method("POST") |>
+    httr2::req_body_json(data, auto_unbox = F) |> 
     httr2::req_perform()
   
   jsonlite::fromJSON(httr2::resp_body_string(res)) |> as.character()

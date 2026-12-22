@@ -28,7 +28,8 @@ If all vintages of a time series are deleted, the time series is removed from th
 Other time series functions:
 \code{\link[=delete_ts]{delete_ts()}},
 \code{\link[=delete_ts_history]{delete_ts_history()}},
-\code{\link[=find_ts]{find_ts()}},
+\code{\link[=find_ts_by_key_pattern]{find_ts_by_key_pattern()}},
+\code{\link[=find_ts_by_metadata_query]{find_ts_by_metadata_query()}},
 \code{\link[=read_ts]{read_ts()}},
 \code{\link[=read_ts_access_sets]{read_ts_access_sets()}},
 \code{\link[=read_ts_collections]{read_ts_collections()}},
